@@ -1,0 +1,39 @@
+{
+  "name": "vocab-desktop-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop app hoc tu vung tieng Anh (Electron + React + TypeScript + SQLite)",
+  "main": "dist/main/main/main.js",
+  "scripts": {
+    "dev": "npm run clean:main && concurrently -k \"npm:dev:renderer\" \"npm:dev:main\" \"npm:dev:electron\"",
+    "dev:renderer": "vite --port 5174 --strictPort",
+    "dev:main": "tsc -p tsconfig.main.json --watch",
+    "dev:electron": "wait-on http-get://localhost:5174/@vite/client dist/main/main/main.js dist/main/main/preload.js && cross-env VITE_DEV_SERVER_URL=http://localhost:5174 electron .",
+    "clean:main": "node -e \"require('fs').rmSync('dist/main', { recursive: true, force: true })\"",
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "preview": "vite preview",
+    "tts:prewarm-all": "node scripts/prewarm-tts-all.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^36.4.0",
+    "typescript": "^5.8.3",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  }
+}
